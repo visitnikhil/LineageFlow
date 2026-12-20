@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% block content %}
+{% macro slicers() %}<form method="get" class="slicers" action="{{ request.path }}">
+{% if mode == 'lineage' %}<input type="hidden" name="tab" value="{{ tab }}">{% endif %}
+{% if mode != 'dashboard' %}<input type="search" name="q" value="{{ filter_state.q }}" placeholder="Search" aria-label="Search">{% endif %}
+{% set keys = {'dashboard':['worksheet','domain','source_system'],'quality':['worksheet','domain','owner'],'lineage':['domain','source_system','dashboard']}.get(mode, ['domain','kpi_type','owner'] if table_kind == 'glossary' else ['worksheet','domain','source_system','dashboard']) %}
+{% if request.args.has %}<input type="hidden" name="has" value="{{ request.args.has }}">{% endif %}
+{% for key in keys %}{% if filter_values[key] %}<label>{{ key.replace('_',' ')|title }}<select name="{{ key }}"><option value="">All</option>{% for v in filter_values[key] %}<option value="{{ v }}" {% if filter_state[key] == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>{% endif %}{% endfor %}
+{% if mode == 'lineage' and tab == 'impact-analysis' %}<label>Direction<select name="direction">{% for d in ['both','upstream','downstream'] %}<option value="{{ d }}" {% if direction == d %}selected{% endif %}>{{ d|title }}</option>{% endfor %}</select></label>{% endif %}
+<a href="{{ request.path }}{% if mode == 'lineage' %}?tab={{ tab }}{% endif %}" class="clear">Clear All</a></form>{% endmacro %}
+
+{% if not db_ok %}<div class="lp-warning" role="alert"><strong>Storage is unavailable.</strong> Check the existing .env settings and database connection. No database data is displayed or changed.</div>{% endif %}
+
+{% if mode == 'dashboard' %}
+  {{ slicers() }}
+  {% if db_ok and source_file %}
+    {% macro icon(n) %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ {
+'rows':'M3 5c0-4 18-4 18 0s-18 4-18 0v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0',
+'kpis':'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M11 12h2',
+'domains':'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
+'mappings':'M3 12h4M17 12h4M7 12h10M13 8l4 4-4 4',
+'gaps':'M12 3l10 18H2zM12 9v5M12 18h.01',
+'systems':'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+'table':'M3 4h18v16H3zM3 10h18M9 4v16',
+'box':'M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8',
+'dashboards':'M3 4h18v13H3zM8 21h8M12 17v4M7 13v-3M12 13V8M17 13v-2'}[n] }}"/></svg>{% endmacro %}
+{% macro hov(x) %}tabindex="0" data-tooltip-title="{{ x.label }}" data-tooltip-value="{{ x.value if x.value is defined else x.percent ~ '%' }}" data-tip="{{ x.tip }}"{% endmacro %}
+<h2 class="sec">Key metrics</h2>
+<section class="exact-kpi-grid dashboard-kpi-grid">{% for card in dashboard_summary.cards %}
+<article class="exact-kpi-card {{ card.accent }}" {{ hov(card) }}><div class="exact-card-top"><span class="exact-card-label">{{ card.label }}</span><span class="exact-card-icon">{{ icon(card.icon) }}</span></div><strong class="exact-card-value">{{ card.value }}</strong></article>{% endfor %}</section>
+{% if dashboard_summary.flow %}<h2 class="sec">Source to consumption</h2>
+<section class="boxes">{% for x in dashboard_summary.flow %}<div class="box" {{ hov(x) }}><span>{{ icon(x.icon) }} {{ x.label }}</span><b>{{ x.value }}</b></div>{% if not loop.last %}<i>→</i>{% endif %}{% endfor %}</section>{% endif %}
+<div class="two">
+<div><h2 class="sec">Metadata quality</h2><section class="panel">{% for x in dashboard_summary.quality %}<div class="bar quality-bar {{ 'quality-good' if x.percent|float >= 95 else 'quality-mid' if x.percent|float >= 75 else 'quality-low' }}" {{ hov(x) }}><span>{{ x.label }}{% if x.label == 'Complete Records' %} <small class="quality-note">(all applicable fields)</small>{% endif %}</span><b>{{ x.percent }}%</b><i><u style="width:{{ x.percent }}%"></u></i></div>{% endfor %}</section></div>
+{% if dashboard_summary.chart %}<div><h2 class="sec">{{ dashboard_summary.chart.title }}</h2><section class="panel">{% for name, value, width in dashboard_summary.chart.rows %}<div class="bar"><span>{{ name }}</span><b>{{ value }}</b><i><u style="width:{{ width }}%"></u></i></div>{% endfor %}</section></div>{% endif %}
+</div>
+<h2 class="sec">Domain summary</h2>
+<section class="lp-card"><div class="lp-table-scroll"><table class="lp-table"><thead><tr><th>Domain</th><th>Rows</th><th>KPIs</th></tr></thead><tbody>{% for d in dashboard_summary.domains %}<tr><td><a href="{{ d.href }}">{{ d.label }}</a></td><td>{{ d.rows }}</td><td>{{ d.kpis }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% else %}
+  <section class="lp-card dashboard-empty-state" aria-live="polite"><span class="dashboard-empty-icon" aria-hidden="true">LF</span>
+    {% if db_ok %}<h2>No workbook is active</h2><p>Upload an Excel workbook to populate this dashboard. Your import is available to this browser session for up to 24 hours.</p><a class="lp-button" href="{{ url_for('upload') }}">Upload workbook</a> <a class="lp-button lp-button-secondary" href="/static/example.xlsx" download>Download example</a>
+    {% else %}<h2>Storage connection required</h2><p>Connect to the configured storage to load the active workbook metadata. No dashboard values are shown while the repository is unavailable.</p><a class="lp-button lp-button-secondary" href="{{ url_for('upload') }}">Open workbook management</a>{% endif %}
+  </section>
+  {% endif %}
+
+{% elif mode in ['table', 'domain'] %}
+  {% if mode == 'table' %}
+  {{ slicers() }}
+  {% endif %}
+  <section class="lp-card lp-table-card">
+    {% include '_metadata_table.html' %}
+  </section>
+
+{% elif mode == 'lineage' %}
+  <nav class="lp-lineage-tabs" aria-label="Data Lineage Explorer views">
+    {% for key, label in tabs.items() %}<a href="{{ url_for('lineage_explorer', tab=key, **lineage_state) }}" {% if tab == key %}aria-current="page" class="active"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  <form method="get" action="{{ url_for('lineage_explorer') }}" class="slicers lineage-picker">
+    <input type="hidden" name="tab" value="{{ tab }}">
+    {% for f in lineage_filters %}<label>{{ f.label }}<select name="{{ f.name }}" data-lineage-stage="{{ loop.index0 }}" {% if not f.options %}disabled{% endif %}>
+      {% if f.allow_all or not f.options %}<option value="">All</option>{% endif %}
+      {% for value, label in f.options %}<option value="{{ value }}" {% if value == f.value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>{% endfor %}
+    {% if selection_options and (tab != 'end-to-end' or selection_options|length > 1) %}<label class="lineage-entity">{{ 'Select item to trace' if tab == 'impact-analysis' else 'Select mapping' if tab != 'end-to-end' else 'Select record' }}<select name="{{ selection_param }}" data-lineage-stage="4">{% for o in selection_options %}<option value="{{ o.id }}" {% if o.id == selected_id %}selected{% endif %}>{% if o.kind is defined %}{{ o.kind }} · {% endif %}{{ o.label }}</option>{% endfor %}</select></label>{% endif %}
+    {% if tab == 'impact-analysis' %}<label>Show<select name="direction">{% for value, label in [('both','Both directions'),('upstream','Where data comes from'),('downstream','What uses this data')] %}<option value="{{ value }}" {% if direction == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
+    <a href="{{ url_for('lineage_explorer', tab=tab) }}" class="clear">Clear All</a>
+  </form>
+  {% if not selection_options %}<section class="lp-card lp-empty"><strong>No lineage entities can be selected.</strong><p>Upload workbook columns that describe source, consumption, KPI, domain or dashboard metadata. Unrecognized columns remain available in the Data Catalogue.</p></section>{% endif %}
+
+  {% if tab == 'impact-analysis' and trace and trace.selected %}
+  <section class="lp-grid lp-metric-grid" aria-label="Selected entity impact counts">
+    <article class="lp-card lp-metric"><span class="lp-muted">Selected item</span><strong class="lp-impact-title">{{ trace.selected.label }}</strong><small>{{ trace.selected.kind }}</small></article>
+    <article class="lp-card lp-metric"><span class="lp-muted">Where data comes from</span><strong class="lp-number">{{ trace.upstream_count }}</strong></article>
+    <article class="lp-card lp-metric"><span class="lp-muted">What uses this data</span><strong class="lp-number">{{ trace.downstream_count }}</strong></article>
+  </section>
+    {% endif %}
+
+  {% for section in flow_sections %}
+  <section class="lp-card lp-flow-card">
+    <div class="lp-section-head"><div><h2>{{ section.title }}</h2></div></div>
+    <div class="lp-flow" role="list" aria-label="{{ section.title }}">
+      {% for node in section.nodes %}
+      <article class="lp-flow-node {% if node.placeholder or node.value == 'Not supplied' %}is-unknown{% endif %}" role="listitem">
+        <span>{{ node.label }}</span><strong>{{ node.value }}</strong><small>{{ node.status }}</small>
+      </article>
+      {% if not loop.last %}{% set relation = section.relations[loop.index0] %}
+      {% if 'not supplied' in relation|lower or 'not recorded' in relation|lower or 'not provided' in relation|lower or 'no ' in relation|lower %}<div class="lp-flow-gap" title="{{ relation }}">↛</div>
+{% else %}<div class="lp-flow-arrow" title="{{ relation }}">→</div>{% endif %}{% endif %}
+      {% endfor %}
+    </div>
+    {% if section.details %}<ul class="lp-flow-details">{% for detail in section.details %}<li>{{ detail }}</li>{% endfor %}</ul>{% endif %}
+  </section>
+  {% else %}
+    {% if tab == 'impact-analysis' and trace and trace.selected %}<section class="lp-card lp-empty"><strong>No recorded inputs or dependent items were found.</strong><p>The selected entity exists in the workbook, but the workbook does not provide enough linked fields to draw a supported path.</p></section>
+    {% elif selection_options %}<section class="lp-card lp-empty"><strong>No flow is available for this selection.</strong><p>Review its evidence rows below. Missing relationship columns are shown as unknown instead of being filled in.</p></section>{% endif %}
+  {% endfor %}
+
+  {% if tab == 'impact-analysis' and trace and trace.affected %}
+  <section class="lp-card lp-table-card"><div class="lp-section-head"><div><h2>Related data</h2></div><span class="lp-count">{{ trace.affected|length }} entities</span></div>
+    <div class="lp-table-scroll"><table class="lp-table"><thead><tr><th>Direction</th><th>Steps</th><th>Type</th><th>Entity</th></tr></thead><tbody>{% for item in trace.affected %}<tr><td><span class="lp-status-pill lp-status-{{ item.direction }}">{{ 'Data comes from' if item.direction == 'upstream' else 'Data flows to' }}</span></td><td>{{ item.distance }}</td><td>{{ item.kind }}</td><td>{{ item.label }}</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+  {% endif %}
+  {% if selected_rows %}
+  <details class="lp-card lp-table-card" {% if request.args.page %}open{% endif %}><summary>Workbook evidence ({{ evidence_page.total_rows }})</summary>
+    <div class="lp-table-scroll"><table class="lp-table"><thead><tr>{% for key, label in evidence_columns %}<th>{{ label }}</th>{% endfor %}</tr></thead><tbody>{% for row in evidence_page.rows %}<tr>{% for key, label in evidence_columns %}<td>{{ row.get(key) or '—' }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ evidence_columns|length }}" class="lp-empty-cell">No workbook evidence for this selection.</td></tr>{% endfor %}</tbody></table></div>
+    {% with total_rows=evidence_page.total_rows, start_row=evidence_page.start_row, end_row=evidence_page.end_row, previous_url=evidence_page.previous_url, next_url=evidence_page.next_url, page_number=evidence_page.page_number, page_count=evidence_page.page_count %}{% include '_pagination.html' %}{% endwith %}
+  </details>
+  {% endif %}
+
+{% elif mode == 'quality' %}
+  {{ slicers() }}
+  <section class="lp-card lp-table-card">
+<div class="lp-table-scroll"><table class="lp-table"><thead><tr>{% for key, label in columns %}<th>{{ label }}</th>{% endfor %}</tr></thead><tbody>{% for row in rows %}<tr>{% for key, label in columns %}<td>{% if key == '_missing' and row[key] == 'Complete' %}<span class="lp-complete">Complete</span>{% elif key == '_missing' %}<span class="lp-missing">{{ row[key] }}</span>{% else %}{{ row.get(key) or '—' }}{% endif %}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ columns|length }}" class="lp-empty-cell">No workbook rows match these filters.</td></tr>{% endfor %}</tbody></table></div>
+    {% include '_pagination.html' %}
+  </section>
+
+{% elif mode == 'upload' %}
+  <section class="lp-card lp-upload-card"><form method="post" enctype="multipart/form-data" class="lp-upload-form" id="uploadForm" action="{{ url_for('upload') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="column_mapping" id="columnMapping" value="">
+      <label class="lp-file-label"><span>Excel workbook (.xlsx)</span><input type="file" name="workbook" id="workbookFile" accept=".xlsx" required></label>
+      {% if source_file %}<label class="lp-confirm-replace"><input type="checkbox" name="replace" value="yes" required><span>Replace <strong>{{ source_file }}</strong> and its metadata with this workbook.</span></label>{% endif %}
+      <div class="lp-upload-actions"><button class="lp-button lp-button-secondary" type="button" id="previewWorkbook" {% if not db_ok %}disabled{% endif %}>Preview and map columns</button><button class="lp-button" type="submit" name="action" value="import" {% if not db_ok %}disabled{% endif %}>Validate and import to my session</button></div>
+      <div id="uploadPreview" class="lp-mapping-preview" hidden aria-live="polite"></div>
+    </form>
+  </section>
+  {% if source_file %}
+  <section class="lp-card lp-workbook-card"><div><span class="lp-section-kicker">CURRENT WORKBOOK</span><h2>{{ source_file }}</h2><p>Worksheets {{ source_sheet }} · {{ rows|length }} records in the active upload</p></div><span class="lp-count">{{ backend }} · Session only</span></section>
+  <section class="lp-card lp-remove-card"><div><h2>Remove active Excel</h2></div>
+    <form method="post" action="{{ url_for('upload') }}" onsubmit="return window.confirm('Remove the active Excel upload and its portal metadata from this session? The original file on your computer will remain untouched.');"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="lp-button lp-button-danger" type="submit" name="action" value="remove">Remove Excel</button></form>
+  </section>
+  {% else %}<section class="lp-card lp-workbook-card"><div><span class="lp-section-kicker">CURRENT WORKBOOK</span><h2>No workbook is active</h2><p>Metadata views remain empty until a workbook is imported.</p></div></section>{% endif %}
+
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+
+{% if mode == 'upload' %}<script>
+(() => {
+  const previewButton = document.getElementById('previewWorkbook');
+  const fileInput = document.getElementById('workbookFile');
+  const form = document.getElementById('uploadForm');
+  const preview = document.getElementById('uploadPreview');
+  const mappingInput = document.getElementById('columnMapping');
+  let mappingSelects = [];
+  fileInput?.addEventListener('change', () => { mappingInput.value = ''; preview.hidden = true; preview.replaceChildren(); mappingSelects = []; });
+  function syncMapping() {
+    if (!mappingSelects.length) return;
+    const mapping = {};
+    for (const select of mappingSelects) mapping[select.dataset.mapKey] = select.value;
+    mappingInput.value = JSON.stringify(mapping);
+  }
+  previewButton?.addEventListener('click', async () => {
+    if (!fileInput.files.length) { fileInput.reportValidity(); return; }
+    previewButton.disabled = true;
+    previewButton.textContent = 'Reading workbook…';
+    const data = new FormData();
+    data.append('csrf', document.querySelector('meta[name="csrf-token"]').content);
+    data.append('workbook', fileInput.files[0]);
+    try {
+      const response = await fetch('{{ url_for("workbook_preview") }}', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Workbook preview failed.');
+      preview.replaceChildren();
+      mappingSelects = [];
+      const note = document.createElement('p');
+      note.className = 'lp-mapping-note';
+      note.textContent = 'Choose a portal field only when the workbook column means the same thing. Leave unrelated columns unmapped; their values will still appear in the catalogue.';
+      preview.appendChild(note);
+      for (const sheet of result.sheets) {
+        const section = document.createElement('section');
+        section.className = 'lp-mapping-sheet';
+        const title = document.createElement('h3'); title.textContent = sheet.name; section.appendChild(title);
+        for (const column of sheet.columns) {
+          const row = document.createElement('label'); row.className = 'lp-mapping-row';
+          const name = document.createElement('span'); name.textContent = column.header ? column.header + ' (column ' + (column.index + 1) + ')' : column.label; row.appendChild(name);
+          const select = document.createElement('select'); select.dataset.mapKey = sheet.name + '\u001f' + column.index;
+          const keep = document.createElement('option'); keep.value = ''; keep.textContent = 'Keep as workbook field'; select.appendChild(keep);
+          for (const field of result.fields) { const option = document.createElement('option'); option.value = field.value; option.textContent = field.label; select.appendChild(option); }
+          select.value = column.automatic || '';
+          select.addEventListener('change', syncMapping);
+          mappingSelects.push(select); row.appendChild(select); section.appendChild(row);
+        }
+        preview.appendChild(section);
+      }
+      syncMapping();
+      preview.hidden = false;
+      preview.focus?.();
+    } catch (error) {
+      preview.replaceChildren();
+      const message = document.createElement('p'); message.className = 'lp-mapping-error'; message.textContent = error.message;
+      preview.appendChild(message); preview.hidden = false;
+    } finally {
+      previewButton.disabled = false;
+      previewButton.textContent = 'Preview and map columns';
+    }
+  });
+  form?.addEventListener('submit', syncMapping);
+})();
+</script>{% endif %}
+{% endblock %}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>LineageFlow · {% block title %}{{ title }}{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/governance.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portal_tooltips.css') }}?v=4.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portal_slicer.css') }}?v=1.2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_exact.css') }}?v=4.1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/glossary_exact.css') }}?v=4.7">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lineage.css') }}?v=4.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ui.css') }}?v=4.3">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="portal-shell">
+  <aside class="portal-sidebar" id="appSidebar">
+    <a class="portal-brand" href="{{ url_for('dashboard') }}">
+      <img src="{{ url_for('static', filename='images/mark.svg') }}" alt="" style="width:36px;height:36px;object-fit:contain">
+      <span>LineageFlow</span>
+    </a>
+    <nav class="portal-nav" aria-label="Main navigation">
+      <a href="{{ url_for('dashboard') }}" class="portal-nav-link {% if active_page == 'dashboard' %}active{% endif %}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
+        <span class="portal-nav-link-content"><span class="portal-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg></span><span class="portal-nav-label">Dashboard</span></span>
+      </a>
+
+      <div class="portal-nav-section-title">BUSINESS DOMAINS</div>
+      <div class="portal-nav-section portal-domain-list" id="sidebarDomainSlicer">
+        {% for domain in sidebar_domains %}
+        <a href="{{ url_for('domain_view', domain=domain.label) }}" class="portal-nav-link portal-domain-link {% if request.view_args and request.view_args.get('domain') == domain.label %}active{% endif %}" {% if request.view_args and request.view_args.get('domain') == domain.label %}aria-current="page"{% endif %}>
+          <span class="portal-nav-link-content"><span class="portal-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v9M7.5 12h9"></path></svg></span><span class="portal-nav-label">{{ domain.label }}</span></span>
+          <span class="portal-nav-badge">{{ domain.count }}</span>
+        </a>
+        {% endfor %}
+        {% if not sidebar_domains %}<span class="portal-domain-empty">Domains appear after workbook upload</span>{% endif %}
+      </div>
+
+      <div class="portal-nav-section-title">METADATA</div>
+      <a class="portal-nav-link {% if active_page == 'glossary' %}active{% endif %}" href="{{ url_for('glossary') }}" {% if active_page == 'glossary' %}aria-current="page"{% endif %}>
+        <span class="portal-nav-link-content"><span class="portal-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><span class="portal-nav-label">Business Glossary</span></span>
+      </a>
+      <a class="portal-nav-link {% if active_page == 'catalogue' %}active{% endif %}" href="{{ url_for('catalogue') }}" {% if active_page == 'catalogue' %}aria-current="page"{% endif %}>
+        <span class="portal-nav-link-content"><span class="portal-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16 9 5 9-5"></path></svg></span><span class="portal-nav-label">Data Catalogue</span></span>
+      </a>
+
+      <div class="portal-nav-section-title">LINEAGE & QUALITY</div>
+      <a class="portal-nav-link {% if active_page == 'lineage' %}active{% endif %}" href="{{ url_for('lineage_explorer') }}" {% if active_page == 'lineage' %}aria-current="page"{% endif %}>
+        <span class="portal-nav-link-content"><span class="portal-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg></span><span class="portal-nav-label">Data Lineage Explorer</span></span>
+      </a>
+      <a class="portal-nav-link {% if active_page == 'quality' %}active{% endif %}" href="{{ url_for('quality') }}" {% if active_page == 'quality' %}aria-current="page"{% endif %}>
+        <span class="portal-nav-link-content"><span class="portal-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span class="portal-nav-label">Metadata Quality</span></span>
+      </a>
+
+      <div class="portal-nav-section-title">DATA SOURCE</div>
+      <div class="portal-workbook"><label>Active Excel</label><div class="portal-no-workbook">{{ source_file or 'No workbook uploaded' }}</div></div>
+      <a class="portal-nav-link {% if active_page == 'upload' %}active{% endif %}" href="{{ url_for('upload') }}" {% if active_page == 'upload' %}aria-current="page"{% endif %}>
+        <span class="portal-nav-link-content"><span class="portal-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M12 18v-6m-3 3 3-3 3 3"></path></svg></span><span class="portal-nav-label">Manage Excel</span></span>
+      </a>
+    </nav>
+    <div class="portal-sidebar-footer"><span class="portal-status-indicator"><span class="portal-status-dot"></span>{{ "Storage connected" if db_ok else "Storage unavailable" }}</span><span class="portal-version">v1.0.0</span></div>
+  </aside>
+  <div class="portal-backdrop" id="sidebarBackdrop" hidden></div>
+  <main class="portal-main">
+    <header class="exact-top-bar">
+      <div class="exact-top-left">
+        <button class="exact-hamburger-btn" id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar (Ctrl+B)"><span></span><span></span><span></span></button>
+        <div class="exact-top-breadcrumb"><span class="exact-top-title">{{ title }}</span></div>
+      </div>
+      <div class="exact-top-right">
+        {% if active_page == 'dashboard' %}
+        <form class="exact-search-wrap" action="{{ url_for('catalogue') }}" method="get" role="search"><span class="exact-search-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" name="q" class="exact-search-input" value="{{ request.args.get('q', '') }}" placeholder="Search catalogue…" aria-label="Search the data catalogue" autocomplete="off"></form>
+        {% endif %}
+        <span class="exact-source-status {% if db_ok %}is-connected{% else %}is-offline{% endif %}" role="status"><span class="portal-status-dot" aria-hidden="true"></span>{{ 'Storage connected' if db_ok else 'Storage unavailable' }}</span>
+      </div>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="portal-flashes" role="status">{% for category, message in messages %}<div class="portal-flash portal-flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    <div class="exact-page-canvas">{% block content %}{% endblock %}</div>
+  </main>
+  <script src="{{ url_for('static', filename='js/portal.js') }}?v=4.2"></script>
+  <script src="{{ url_for('static', filename='js/portal_tooltips.js') }}?v=4.3"></script>
+  <script src="{{ url_for('static', filename='js/ui.js') }}?v=4.3"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

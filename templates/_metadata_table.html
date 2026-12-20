@@ -1,0 +1,4 @@
+<div class="lp-table-scroll"><table class="lp-table"><thead><tr>{% for key, label in columns %}<th>{{ label }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in rows %}<tr>{% for key, label in columns %}<td>{% set value = r[key] %}{{ value if value not in (None, '') else '—' }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ columns|length }}" class="lp-empty-cell">No workbook records match these filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include '_pagination.html' %}
