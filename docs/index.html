@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>LineageFlow · Data lineage explorer</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="fflate.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="data.js"></script>
+    <script defer src="workbook.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand">
+        <img src="mark.svg" alt="" width="34" />LineageFlow<button
+          class="mobile"
+          id="closeNav"
+          aria-label="Close navigation"
+          data-icon="x"
+        ></button>
+      </div>
+      <nav id="nav" aria-label="Workspace"></nav>
+      <div class="foot">
+        <div class="file" id="file"></div>
+        <a id="source" href="https://lineageflow-nv.pithysardine64.chatgpt.site/LineageFlow.zip" download data-icon="code-xml"
+          >Download source</a
+        >
+      </div>
+    </aside>
+    <button id="shade" aria-label="Close navigation"></button>
+    <main>
+      <header>
+        <button
+          class="mobile"
+          id="menu"
+          data-icon="menu"
+          aria-label="Menu"
+        ></button>
+        <div class="crumb">
+          Workspace <i data-icon="chevron-right"></i>
+          <strong id="crumb"></strong>
+        </div>
+        <span class="badge" id="badge"></span
+        ><button class="primary" id="upload" data-icon="upload">
+          Import Excel
+        </button>
+      </header>
+      <div class="wrap">
+        <div class="heading">
+          <div>
+            <h1 id="title"></h1>
+            <p id="sub"></p>
+          </div>
+          <div id="filters">
+            <select id="domain" aria-label="Filter by domain"></select>
+          </div>
+        </div>
+        <div id="panel"></div>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="dialogTitle">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="Close" data-icon="x" id="close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <noscript>Enable JavaScript to read your workbook locally.</noscript>
+  </body>
+</html>
