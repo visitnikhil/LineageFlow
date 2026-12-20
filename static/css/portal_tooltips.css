@@ -1,0 +1,180 @@
+/* Power BI Metadata Portal - Interactive Tooltip Engine */
+
+.pbi-tooltip {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -100%) translateY(-10px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  max-width: 340px;
+  min-width: 140px;
+  word-wrap: break-word;
+  backdrop-filter: blur(8px);
+}
+
+.pbi-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -100%) translateY(-14px);
+}
+
+/* Tooltip Arrow */
+.pbi-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #0f172a transparent transparent transparent;
+}
+
+/* Tooltip Bottom Placement (when near top of viewport) */
+.pbi-tooltip.place-bottom {
+  transform: translate(-50%, 0) translateY(10px);
+}
+.pbi-tooltip.place-bottom.is-visible {
+  transform: translate(-50%, 0) translateY(14px);
+}
+.pbi-tooltip.place-bottom::after {
+  top: auto;
+  bottom: 100%;
+  border-color: transparent transparent #0f172a transparent;
+}
+
+/* Tooltip Interior Typography */
+.pbi-tooltip-header {
+  font-weight: 700;
+  font-size: 13px;
+  color: #38bdf8;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 4px;
+}
+
+.pbi-tooltip-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.pbi-tooltip-body {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.pbi-tooltip-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pbi-tooltip-list li {
+  padding: 3.5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pbi-tooltip-list li:last-child {
+  border-bottom: none;
+}
+
+.pbi-tooltip-list .tt-name {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.pbi-tooltip-list .tt-sub {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.pbi-tooltip-hint {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed #334155;
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* SVG Chart Hover Animations */
+.gov-domain-chart rect {
+  cursor: pointer;
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+
+.gov-domain-chart rect:hover {
+  opacity: 0.88;
+  filter: brightness(1.15) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.gov-donut {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.gov-donut:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.gov-donut-legend li {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.gov-donut-legend li:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Stat Cards Hover Indicator */
+.gov-stat {
+  position: relative;
+  cursor: help;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gov-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.gov-stat::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.pbi-tooltip{max-width:440px;z-index:9999}
+.pbi-tooltip-scroll{max-height:300px;overflow-y:auto;padding:4px 2px}
+.pbi-tip-row{display:flex;flex-direction:column;padding:5px 0;border-bottom:1px solid rgba(148,163,184,.25);font-size:12px}
+.pbi-tip-row span{opacity:.75;font-size:11px}

@@ -1,0 +1,763 @@
+/* ==========================================================================
+   Business Glossary — Pixel-Perfect Executive Design matching Screenshots 2 & 3
+   1:1 Colors, Filters, KPI Cards, Dark Navy Inspector, and Interactive Lineage
+   ========================================================================== */
+
+.exact-glossary-canvas {
+  padding: 0 4px 40px;
+  background: transparent;
+  color: #0f172a;
+}
+
+/* Page Title & Counter */
+.exact-glossary-header {
+  margin-bottom: 18px;
+}
+.exact-glossary-header h1 {
+  font-size: 22px;
+  font-weight: 750;
+  color: #0f172a;
+  margin: 0 0 2px;
+  letter-spacing: -0.015em;
+}
+.exact-glossary-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Filter Panel
+   ========================================================================== */
+.exact-filter-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.exact-filter-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.exact-filter-label-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #334155;
+}
+.exact-filter-icon {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+}
+
+.exact-filter-search-box {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+.exact-filter-search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+.exact-filter-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  background: #ffffff;
+  font-size: 12.5px;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.exact-filter-search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.exact-filter-selected-badge {
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.exact-filter-row-selects {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exact-select-wrap {
+  position: relative;
+  min-width: 140px;
+}
+.exact-filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 34px;
+  padding: 0 30px 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: #334155;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.exact-filter-select:focus,
+.exact-filter-select:hover {
+  border-color: #94a3b8;
+}
+.exact-select-chevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+}
+
+.exact-filter-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+.exact-filter-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 14px;
+  line-height: 1.3;
+}
+.exact-filter-tag-remove {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 2px;
+  cursor: pointer;
+}
+.exact-filter-tag-remove:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Workspace Layout (Split: Left KPI Grid + Right Inspector)
+   ========================================================================== */
+.exact-glossary-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+}
+
+.exact-glossary-grid-wrap {
+  flex: 1 1 52%;
+  min-width: 0;
+}
+.exact-glossary-layout.has-inspector .exact-glossary-grid-wrap {
+  flex: 1 1 100%;
+  filter: blur(1.5px);
+  opacity: 0.85;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.exact-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* KPI Card */
+.exact-kpi-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+  position: relative;
+}
+.exact-kpi-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1.5px);
+}
+.exact-kpi-card.is-selected {
+  border: 1.6px solid #0f172a;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.exact-kpi-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.exact-kpi-card-title {
+  font-size: 15px;
+  font-weight: 750;
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* Status Badges */
+.exact-status-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 2.5px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.exact-status-approved {
+  background: #ecfdf5;
+  color: #10b981;
+}
+.exact-status-in_review,
+.exact-status-review {
+  background: #fffbeb;
+  color: #d97706;
+}
+.exact-status-draft,
+.exact-status-proposed,
+.exact-status-needs_confirmation {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.exact-kpi-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.exact-badge-domain {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+.exact-badge-category {
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.exact-kpi-card-desc {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #475569;
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.exact-kpi-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  border-top: 1px solid #f8fafc;
+  padding-top: 10px;
+}
+
+/* ==========================================================================
+   Side Inspector / Drawer
+   ========================================================================== */
+.exact-drawer-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9998 !important;
+  background: rgba(15, 23, 42, 0.25) !important;
+  transition: opacity 0.18s ease !important;
+  cursor: pointer !important;
+  display: block !important;
+}
+
+.exact-glossary-drawer {
+  position: fixed !important;
+  top: 16px !important;
+  right: 18px !important;
+  bottom: 16px !important;
+  width: min(42vw, 620px) !important;
+  max-width: calc(100vw - 36px) !important;
+  min-width: min(440px, calc(100vw - 36px)) !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.06) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  z-index: 9999 !important;
+  animation: exactDrawerSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes exactDrawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dark Navy Header matching Screenshot 2 & 3 */
+.exact-drawer-header {
+  background: #0f172a;
+  padding: 20px 22px 18px;
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+  color: #ffffff;
+}
+
+.exact-drawer-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.exact-drawer-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exact-drawer-badge-domain {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.exact-drawer-badge-status {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.exact-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.exact-drawer-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.exact-drawer-export-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.exact-drawer-close-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1;
+}
+.exact-drawer-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.exact-drawer-title {
+  font-size: 20px;
+  font-weight: 750;
+  color: #ffffff;
+  margin: 0 0 2px;
+  letter-spacing: -0.01em;
+}
+.exact-drawer-subtitle {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Segmented Control Tabs */
+.exact-drawer-tabs-wrap {
+  padding: 14px 20px 10px;
+}
+.exact-drawer-tabs {
+  display: flex;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 3.5px;
+}
+.exact-drawer-tab-btn {
+  flex: 1;
+  text-align: center;
+  padding: 7px 0;
+  font-size: 13px;
+  font-weight: 650;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+.exact-drawer-tab-btn.is-active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Tab Pane Common */
+.exact-tab-pane {
+  display: none;
+  padding: 10px 22px 24px;
+}
+.exact-tab-pane.is-active {
+  display: block;
+}
+
+/* ==========================================================================
+   Details Tab Content (Screenshot 3)
+   ========================================================================== */
+.exact-section-title {
+  font-size: 11px;
+  font-weight: 750;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 6px;
+}
+.exact-detail-desc {
+  font-size: 13px;
+  line-height: 1.52;
+  color: #1e293b;
+  margin: 0 0 18px;
+}
+
+.exact-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  margin-bottom: 20px;
+}
+.exact-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+.exact-meta-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 750;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+.exact-meta-label svg {
+  color: #94a3b8;
+}
+.exact-meta-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* CDEs (Critical Data Elements) */
+.exact-cdes-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #1e293b;
+  margin-bottom: 22px;
+  word-break: break-word;
+}
+
+.exact-cdes-box code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12.5px;
+  color: #1e293b;
+  background: transparent;
+  padding: 0;
+}
+
+/* Technical Definition / Formula */
+.exact-formula-wrap {
+  margin-top: 4px;
+}
+.exact-formula-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.exact-formula-block {
+  background: #06111e;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Consolas', 'Fira Code', monospace;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #38bdf8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   Lineage Tab Content (Screenshot 2)
+   ========================================================================== */
+.exact-lineage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.exact-lineage-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.exact-zoom-toolbar {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px;
+  gap: 4px;
+}
+.exact-zoom-btn {
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  padding: 3px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  line-height: 1;
+}
+.exact-zoom-btn:hover {
+  background: #e2e8f0;
+}
+.exact-zoom-val {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #1e293b;
+  padding: 0 4px;
+}
+
+/* Horizontal Flow Container */
+.exact-lineage-flow-scroll {
+  overflow-x: auto;
+  padding: 12px 2px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.exact-lineage-flow-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.exact-lineage-flow-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+.exact-lineage-flow-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Stage Columns */
+.exact-stage-col {
+  flex: 0 0 170px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+.exact-stage-header-navy {
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 7px 10px;
+  text-align: center;
+}
+.exact-stage-header-orange {
+  background: #c2410c;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.exact-stage-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 130px;
+}
+
+.exact-stage-kpi-card {
+  padding: 10px 8px;
+  text-align: center;
+}
+.exact-stage-kpi-name {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.exact-stage-kpi-sub {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.exact-flow-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #1e293b;
+  word-break: break-all;
+  line-height: 1.25;
+}
+.exact-flow-item-pill {
+  font-family: 'Consolas', monospace;
+  font-size: 10px;
+  background: #ffffff;
+}
+
+.exact-flow-arrow {
+  align-self: center;
+  color: #94a3b8;
+  font-size: 16px;
+  font-weight: 700;
+  -webkit-user-select: none;
+  user-select: none;
+  flex: 0 0 auto;
+}
+
+/* Bottom Stats Row */
+.exact-lineage-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 18px;
+  border-top: 1px solid #eef2f6;
+  margin-top: 12px;
+}
+.exact-stat-col {
+  text-align: center;
+}
+.exact-stat-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+.exact-stat-lbl {
+  font-size: 10px;
+  font-weight: 750;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .exact-glossary-drawer {
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(620px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    min-width: 0;
+  }
+}

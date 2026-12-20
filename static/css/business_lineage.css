@@ -1,0 +1,730 @@
+/* ==========================================================================
+   Business Lineage & Data Governance Stylesheet
+   Matches Reference Architecture & Visual Design
+   ========================================================================== */
+
+.bl-container {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+}
+
+/* Page Header */
+.bl-header {
+  margin-bottom: 24px;
+}
+
+.bl-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+}
+
+.bl-header-sub {
+  font-size: 13.5px;
+  color: #64748b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bl-flow-crumb {
+  font-weight: 500;
+  color: #475569;
+}
+
+/* 1. Summary Cards (Row of 6) */
+.bl-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1200px) {
+  .bl-summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bl-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.bl-sum-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bl-sum-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.bl-sum-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4.5px;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.bl-sum-card.accent-navy::before   { background-color: #0f172a; }
+.bl-sum-card.accent-green::before  { background-color: #10b981; }
+.bl-sum-card.accent-amber::before  { background-color: #f59e0b; }
+.bl-sum-card.accent-blue::before   { background-color: #3b82f6; }
+.bl-sum-card.accent-purple::before { background-color: #8b5cf6; }
+.bl-sum-card.accent-orange::before { background-color: #f97316; }
+
+.bl-sum-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bl-sum-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.bl-sum-icon {
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bl-sum-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+/* 2. Filter & Controls Bar */
+.bl-filter-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.bl-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.bl-filter-group-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bl-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bl-filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #475569;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bl-select {
+  height: 38px;
+  padding: 0 32px 0 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bl-select:hover,
+.bl-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.bl-select-trace {
+  min-width: 260px;
+  max-width: 380px;
+}
+
+/* Secondary filter bar for comprehensive filtering */
+.bl-filter-secondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.bl-search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.bl-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  font-size: 13px;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.bl-search-input:focus {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.bl-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* Filter pills badge group */
+.bl-pills-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bl-pill-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.bl-pill-tag.pill-domain {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.bl-pill-tag.pill-type {
+  background: #f0f9ff;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.bl-pill-tag.pill-approved {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+  font-weight: 600;
+}
+
+.bl-pill-tag.pill-in-review {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+  font-weight: 600;
+}
+
+.bl-pill-tag.pill-draft {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+/* Legend items */
+.bl-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bl-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.bl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.bl-dot.dot-kpi      { background-color: #0f172a; }
+.bl-dot.dot-domain   { background-color: #10b981; }
+.bl-dot.dot-type     { background-color: #0284c7; }
+.bl-dot.dot-owner    { background-color: #8b5cf6; }
+.bl-dot.dot-source   { background-color: #eab308; }
+.bl-dot.dot-report   { background-color: #ea580c; }
+
+/* 3. Horizontal Business Lineage Flow */
+.bl-flow-container {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.bl-flow-headers-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr 1.1fr 1.3fr 1.4fr 1.4fr;
+  gap: 14px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.bl-col-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bl-col-title.col-kpi    { color: #0f172a; }
+.bl-col-title.col-domain { color: #059669; }
+.bl-col-title.col-type   { color: #0284c7; }
+.bl-col-title.col-owner  { color: #7c3aed; }
+.bl-col-title.col-source { color: #b45309; }
+.bl-col-title.col-report { color: #c2410c; }
+
+.bl-flow-cards-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr 1.1fr 1.3fr 1.4fr 1.4fr;
+  gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .bl-flow-headers-grid,
+  .bl-flow-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .bl-flow-headers-grid,
+  .bl-flow-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bl-card {
+  min-height: 84px;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+/* Card 1: KPI Name */
+.bl-card.card-kpi-name {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid #0f172a;
+}
+
+.bl-card.card-kpi-name .bl-card-main {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.bl-card.card-kpi-name .bl-card-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Card 2: Business Domain */
+.bl-card.card-domain {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.bl-card.card-domain .bl-card-main {
+  font-size: 14px;
+  font-weight: 600;
+  color: #166534;
+}
+
+/* Card 3: KPI Type */
+.bl-card.card-kpi-type {
+  background: #e0f2fe;
+  color: #075985;
+  border: 1px solid #bae6fd;
+}
+
+.bl-card.card-kpi-type .bl-card-main {
+  font-size: 14px;
+  font-weight: 600;
+  color: #075985;
+}
+
+/* Card 4: Data Owner / Steward */
+.bl-card.card-owner-steward {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #e9d5ff;
+}
+
+.bl-card.card-owner-steward .bl-card-main {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #6b21a8;
+  line-height: 1.35;
+}
+
+.bl-card.card-owner-steward .bl-card-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7e22ce;
+  margin-top: 4px;
+}
+
+/* Card 5: Authoritative Source / SoR */
+.bl-card.card-source {
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fef08a;
+}
+
+.bl-card.card-source .bl-card-main {
+  font-size: 13px;
+  font-weight: 600;
+  color: #854d0e;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* Card 6: Report / Dashboard */
+.bl-card.card-report {
+  background: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+}
+
+.bl-card.card-report .bl-card-main {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9a3412;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* 4. Owner & Steward Feature Cards */
+.bl-people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 640px) {
+  .bl-people-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bl-person-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.bl-person-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.bl-person-avatar.avatar-owner {
+  background-color: #0f172a;
+}
+
+.bl-person-avatar.avatar-steward {
+  background-color: #7c3aed;
+}
+
+.bl-person-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.bl-person-role {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.bl-person-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 5. KPI Details & Specification Card */
+.bl-details-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.bl-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #475569;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.bl-definition-text {
+  font-size: 14.5px;
+  color: #1e293b;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* Critical Data Elements */
+.bl-cdes-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.bl-cde-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  padding: 4px 10px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Detailed Technical Metadata Grid (12 fields) */
+.bl-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 900px) {
+  .bl-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bl-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.bl-meta-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.bl-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.bl-meta-val {
+  font-size: 13.5px;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.bl-meta-val.val-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  background: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  display: inline-block;
+  color: #0369a1;
+}
+
+.bl-meta-val.val-missing {
+  color: #94a3b8;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Formula Box with Copy Button */
+.bl-formula-box {
+  background: #0f172a;
+  border-radius: 8px;
+  padding: 14px 18px;
+  position: relative;
+  margin-top: 4px;
+}
+
+.bl-formula-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  color: #e2e8f0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  padding-right: 70px;
+}
+
+.bl-copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.bl-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.bl-copy-btn.copied {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+/* Empty State */
+.bl-empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  margin: 24px 0;
+}
+
+.bl-empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 12px 0 6px;
+}
+
+.bl-empty-desc {
+  font-size: 13.5px;
+  color: #64748b;
+  max-width: 480px;
+  margin: 0 auto 16px;
+}
+
+.bl-reset-btn {
+  display: inline-block;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.bl-reset-btn:hover {
+  background: #2563eb;
+}

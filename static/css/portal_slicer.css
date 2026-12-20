@@ -1,0 +1,256 @@
+/* Power BI Metadata Portal - Business Domain Dropdown Slicer */
+
+.portal-slicer {
+  padding: 8px 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.portal-slicer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.portal-slicer-header-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.portal-slicer-clear {
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.portal-slicer-clear:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #fff;
+}
+
+/* Slicer Trigger Button (Power BI Desktop style) */
+.portal-slicer-dropdown-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.portal-slicer-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8.5px 11px;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.portal-slicer-btn:hover {
+  background: #273549;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.portal-slicer-btn.is-active-filter {
+  border-color: #38bdf8;
+  background: #162a45;
+}
+
+.portal-slicer-btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.portal-slicer-btn-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.portal-slicer-chevron {
+  display: inline-flex;
+  align-items: center;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.portal-slicer.is-open .portal-slicer-chevron,
+.portal-slicer-dropdown-wrap.is-open .portal-slicer-chevron,
+.portal-slicer-btn.is-open .portal-slicer-chevron {
+  transform: rotate(180deg);
+}
+
+/* Slicer Menu: Expands cleanly below trigger */
+.portal-slicer-menu {
+  display: none;
+  margin-top: 6px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  max-height: 290px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Show menu when is-open is applied to wrap, dropdownWrap, or menu */
+.portal-slicer.is-open .portal-slicer-menu,
+.portal-slicer-dropdown-wrap.is-open .portal-slicer-menu,
+.portal-slicer-menu.is-open {
+  display: block;
+}
+
+.portal-slicer-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 9px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 11.5px;
+  margin-bottom: 6px;
+  outline: none;
+}
+
+.portal-slicer-search:focus {
+  border-color: #38bdf8;
+}
+
+.portal-slicer-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6.5px 8px;
+  border-radius: 5px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 12px;
+  transition: background 0.12s ease, color 0.12s ease;
+  cursor: pointer;
+}
+
+.portal-slicer-option:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.portal-slicer-option.selected {
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.portal-slicer-option-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.portal-slicer-option-check {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.portal-slicer-option.selected .portal-slicer-option-check {
+  color: #fff;
+}
+
+.portal-slicer-option-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.portal-slicer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 10.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.portal-slicer-option.selected .portal-slicer-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* Slicer Active Banner on Content Pages */
+.pbi-active-slicer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #1e40af;
+}
+
+.pbi-active-slicer-bar strong {
+  color: #1d4ed8;
+}
+
+.pbi-active-slicer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  color: #1d4ed8;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.pbi-active-slicer-btn:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
